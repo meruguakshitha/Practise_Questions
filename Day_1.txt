@@ -1,0 +1,75 @@
+1)a) I will take balance should be private not public because if I give public it should be access/visible to everyone easily others to access our account so for example
+
+   public class BankAccount{
+   private int accountNumber;
+   private double balance;
+   private string accountHolderName;
+ }
+-->Above data members is private so those are directly cannot access only indirectly access with the help of public setters and getters.
+-->By doing this data have security and safe.
+b) for example:
+   if I have deposit method is like
+    public void deposit(double amount){
+     if(amount>0){
+      balance += amount;
+     System.out.println("amount deposited "+balance);
+    }else{
+     System.out.println("Negative numbers is not allowed");
+} like this we can perform deposit method to control balance
+
+withdraw method is
+public void withdraw(double amount){
+   if(amount>0 && amount<=balance){
+    balance -=amount;
+    System.out.println("withdraw "+balance);
+  }else{
+System.out.println("Insufficient balance ");
+}  by using this conditions we can control these methods.
+
+c)in banking using encapsulation provides high security and safety no one access directly it access only indirectly so it prevents to hack or misuse any such things doesn't happen
+
+2)
+a) It is unchecked Exception we can handle it to create custom exception like InsufficientBalance
+   public class InsufficientBalance extends RuntimeException{
+      InsufficientBalance(string message){ 
+     this.super()
+   }
+   }  by using this we can handel uncheked exception.
+b)
+  If programmer handles exception correctly whole application  terminates abroptially so this termination is not good if I take a real time example like i'm using phonepay app my balance is insufficient if programmer doesn't handles that unchecked exception whole application might be crashed its not good so exception handling is very critical.
+
+c)it provides code clarity perfectly custom exception means programmer can create he own exception to handles new unched exceptions.
+
+3)
+a) i think common behaviour would abstract is product in this products behaviour can extends remaining two class whether is PhysicalProduct or DigitalProduct
+   ex:
+    abstract App{
+     void product(); }
+   class PhysicalProduct extends App{
+     void product(){
+     System.out.println("physical product"); }
+
+   class DigitallProduct extends App{
+     void product(){
+     System.out.println("Digitall product"); }
+
+b)i use abstract class only because those are belongs to same group 
+
+4)  Compile Time Polymorphism                                       RunTime Polymorphism
+  ->it occurs during compile time                                   -> It occurs during run time
+  ->it is knowm as method overloading,                             => It is known as method overriding, late binding, dynamic polymorphism, method dispatch
+   early binding, static polymorphism
+  ->method overloading means multiple methods with same            =>method overriding means in base class method override same to derived class signature of methosd should be same as the 
+  name within the same class but different parameters                      base class but implementation only it changes.
+   
+    ex:                                                                ex:
+   class Cal{                                                        class A1{
+  void add(){..}                                                        void add(){..}}
+  void add(int a){..}                                                 class B extends A  {                                             
+   }                                                                     void add(){..}}
+
+b)Runtime polymorphism achieved method override
+c)in runtime polymorphism occurs during runtime so if handle it correctly whole application should be termibnates so it is very important in real world applications.
+ 
+
+     
