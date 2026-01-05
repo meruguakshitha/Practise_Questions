@@ -1,0 +1,108 @@
+1) You need to store a list of customer IDs where:
+--> Order of insertion must be preserved
+--> Duplicate IDs are allowed
+
+          *Which Java collection would you use and why?
+I choose List collection because it allows duplicates Ids and Order of insertion is preserved I want explain this example is
+       
+public class ArrayClass
+{
+    public static void main(String[] args) {
+        List<Integer> list=new ArrayList<>();
+        list.add(1);
+        list.add(2);
+        list.add(3);
+        list.add(1);
+        list.add(5);
+
+        System.out.println("elements...........");
+        for(int i:list){
+            System.out.print(i+" ");
+        }
+
+    }
+} o/p is  1 2 3 1 5 
+
+Above code says it allows duplicates id and it is order of insertion.
+
+     *What would change if duplicates were not allowed?
+
+     if duplicates are not allowed I used set collection because it cannot allows duplicates  below example is
+   public class ArrayClass
+{
+    public static void main(String[] args) {
+        Set<Integer> list=new LinkedHashSet<>();
+        list.add(1);
+        list.add(2);
+        list.add(3);
+        list.add(1);
+        list.add(5);
+
+        System.out.println("elements...........");
+        for(int i:list){
+            System.out.print(i+" ");
+        }
+
+    }
+}  o/p be like 1 2 3 5 because it removes duplicates
+
+
+2)  Q2. In a multi-threaded application, multiple threads update a shared collection.
+--> Why are normal collections like ArrayList or HashMap not thread-safe?
+    ArrayList and HashMap do not use any locking, so if two threads change them at the same time, their internal data can get mixed up and corrupted.
+
+For example, while one thread grows the ArrayList or rehashes the HashMap, another thread may read or write, which can cause strange bugs or exceptions.
+
+
+--> Name one thread-safe collection in Java.
+  A simple example of a thread‑safe collection is ConcurrentHashMap, which is designed to be safely used by many threads at the same time.
+
+--> When would you prefer a Concurrent collection over
+Collections.synchronizedList()?
+  Collections.synchronizedList() wraps a normal list with one big lock; only one thread can use it at a time, which becomes slow when many threads access it.
+Concurrent collections (like ConcurrentHashMap, CopyOnWriteArrayList) let multiple threads work in parallel more efficiently and give safer behavior during iteration, so they are preferred when there is a lot of concurrent reading and writing.
+
+  Q3. If an ArrayList is initialized with a size of 25 and a 26th element is added, what
+happens internally?
+
+ArrayList internally it works add 50% of old capacity for example
+25/2=12  so old capacity+ 50% of old capacity  25+12=37 dynamically size is grow so now total size is 37
+
+You are given a list of employee names where:
+--> Names may repeat
+--> Case should be treated as same (&quot;John&quot; and &quot;john&quot;)
+Your task is to:
+1. Remove duplicates
+2. Preserve the original insertion order
+3. Print the unique employee names
+Input: ["John", "Alice","john","Bob","Alice",BOB]
+Output:
+John
+Alice
+Bob
+   logic :  package com.productservice.RevQues;
+
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+
+public class EmployeeNames {
+    public static void main(String[] args) {
+        String[] arr= {"John", "Alice", "john", "Bob", "Alice", "BOB"};
+        Map<String,String> map=new LinkedHashMap<>();
+        for(String name:arr){
+            String key=name.toLowerCase();
+            map.putIfAbsent(key, name);
+        }
+
+        System.out.println("elements...........");
+        for(String i:map.values()){
+            System.out.println(i);
+        }
+
+
+    }
+}
+
+        
